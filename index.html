@@ -141,8 +141,12 @@
     object-position: center;
     display: block;
   }
-  /* Brighten CFD/simulation images that render dark */
-  .project-summary-img-wrap img.img-bright { filter: brightness(1.1) contrast(1.1); }
+  /* CFD/simulation renders: contain so full image is visible, not cropped */
+  .project-summary-img-wrap img.img-bright {
+    object-fit: contain;
+    padding: 12px;
+    filter: brightness(1.4) contrast(1.05);
+  }
 
   .project-summary-img-placeholder { width: 100%; min-height: 260px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 9px; color: var(--text-dim); letter-spacing: 1px; opacity: 0.3; }
   .project-summary-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
@@ -198,9 +202,13 @@
     object-position: center;
     display: block;
   }
-  /* Brighten dark simulation renders in detail view */
+  /* CFD/simulation renders in detail view: contain so nothing gets cropped */
   .detail-img-main img.img-bright,
-  .detail-img-small img.img-bright { filter: brightness(1.2) contrast(1.1) saturate(1.2); }
+  .detail-img-small img.img-bright {
+    object-fit: contain;
+    padding: 8px;
+    filter: brightness(1.5) contrast(1.05) saturate(1.1);
+  }
 
   .detail-text h4 { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; }
   .detail-label { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; color: var(--accent); opacity: 0.7; margin-bottom: 16px; }
