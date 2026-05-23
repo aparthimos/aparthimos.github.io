@@ -142,7 +142,7 @@
     display: block;
   }
   /* Brighten CFD/simulation images that render dark */
-  .project-summary-img-wrap img.img-bright { filter: brightness(1.7) contrast(1.1); }
+  .project-summary-img-wrap img.img-bright { filter: brightness(1.1) contrast(1.1); }
 
   .project-summary-img-placeholder { width: 100%; min-height: 260px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 9px; color: var(--text-dim); letter-spacing: 1px; opacity: 0.3; }
   .project-summary-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
@@ -162,7 +162,7 @@
 
   /* Detail image boxes — no inline styles needed, these handle everything */
   .detail-img-main {
-    width: 120%;
+    width: 100%;
     aspect-ratio: 16 / 11;
     position: relative;
     overflow: hidden;
@@ -181,7 +181,7 @@
   }
   .detail-img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .detail-img-small {
-    width: 120%;
+    width: 100%;
     aspect-ratio: 4 / 5;
     position: relative;
     overflow: hidden;
