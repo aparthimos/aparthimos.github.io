@@ -151,14 +151,15 @@
   .project-card.expanded { border-color: rgba(201,168,76,0.45); box-shadow: 0 16px 56px rgba(0,0,0,0.38); }
 
   .project-summary { display: grid; grid-template-columns: 380px 1fr auto; align-items: stretch; min-height: 260px; }
-  .project-summary-img, .project-summary-img-placeholder { order: 0; }
+  .project-summary-img-wrap, .project-summary-img-placeholder { order: 0; }
   .project-summary-body  { order: 1; }
   .project-expand-icon   { order: 2; }
   .project-card:nth-child(even) .project-summary { grid-template-columns: 1fr auto 380px; }
-  .project-card:nth-child(even) .project-summary-img, .project-card:nth-child(even) .project-summary-img-placeholder { order: 2; }
+  .project-card:nth-child(even) .project-summary-img-wrap, .project-card:nth-child(even) .project-summary-img-placeholder { order: 2; }
   .project-card:nth-child(even) .project-summary-body { order: 0; }
   .project-card:nth-child(even) .project-summary .project-expand-icon { order: 1; }
-  .project-summary-img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; object-position: center; display: block; }
+  .project-summary-img-wrap { position: relative; overflow: hidden; min-height: 280px; }
+  .project-summary-img-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .project-summary-img-placeholder { width: 100%; min-height: 260px; background: var(--bg3); display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 9px; color: var(--text-dim); letter-spacing: 1px; opacity: 0.3; }
   .project-summary-body { padding: 36px 40px; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
   .project-summary-body h3 { font-size: 24px; margin-bottom: 2px; }
@@ -173,9 +174,11 @@
   .project-detail-inner { overflow: hidden; }
   .project-detail-content { padding: 36px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; align-items: start; }
   .detail-images { display: flex; flex-direction: column; gap: 12px; }
-  .detail-img-main { width: 100%; aspect-ratio: 16/11; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; background: var(--bg3); }
+  .detail-img-main { width: 100%; aspect-ratio: 16/11; border-radius: 6px; border: 1px solid var(--border); background: var(--bg3); overflow: hidden; position: relative; }
+  .detail-img-main img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .detail-img-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .detail-img-small { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 5px; border: 1px solid var(--border); display: block; background: var(--bg3); }
+  .detail-img-small { width: 100%; aspect-ratio: 4/5; border-radius: 5px; border: 1px solid var(--border); background: var(--bg3); overflow: hidden; position: relative; }
+  .detail-img-small img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
   .detail-text h4 { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--text-bright); margin-bottom: 8px; }
   .detail-label { font-family: var(--mono); font-size: 9px; letter-spacing: 1.5px; color: var(--accent); opacity: 0.7; margin-bottom: 16px; }
   .detail-text p { font-size: 13.5px; line-height: 1.75; color: var(--text-dim); margin-bottom: 16px; }
@@ -264,7 +267,7 @@
   /* RESPONSIVE */
   @media (max-width: 1040px) {
     .project-summary, .project-card:nth-child(even) .project-summary { grid-template-columns: 1fr auto !important; grid-template-rows: 260px auto; }
-    .project-summary-img, .project-summary-img-placeholder, .project-card:nth-child(even) .project-summary-img, .project-card:nth-child(even) .project-summary-img-placeholder { order: 0 !important; grid-column: 1/-1; width: 100%; min-height: 260px; }
+    .project-summary-img-wrap, .project-summary-img-placeholder, .project-card:nth-child(even) .project-summary-img-wrap, .project-card:nth-child(even) .project-summary-img-placeholder { order: 0 !important; grid-column: 1/-1; width: 100%; min-height: 260px; }
     .project-summary-body, .project-card:nth-child(even) .project-summary-body { order: 1 !important; }
     .project-expand-icon, .project-card:nth-child(even) .project-expand-icon { order: 2 !important; padding: 20px 20px 20px 0 !important; align-self: center; }
     .project-detail-content { grid-template-columns: 1fr; }
@@ -447,12 +450,12 @@
       <!-- ① STEERING -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/Steering1.png" alt="Steering" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/Steering1.png" alt="Steering" ></div>
           <div class="project-summary-body"><div class="project-type">Baja SAE · Mechanical Design</div><h3>Steering System Redesign</h3><p>Complete redesign eliminating weld-induced warping, cutting weight, and reducing part count. FEA validated through testing previous steering system.</p><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">ANSYS</span><span class="ptag">Machining</span><span class="ptag">Baja SAE</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/ST6.jpg" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/ST3.jpg" alt="" class="detail-img-small"><img src="images/ST4.jpg" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/ST6.jpg" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/ST3.jpg" alt="" ></div><div class="detail-img-small"><img src="images/ST4.jpg" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">Baja SAE · Mechanical Design · FEA</div><h4>Steering System Redesign</h4><p>A full ground-up redesign eliminating welded assemblies that introduced warping and alignment issues. Bolted interfaces replace all welded joints for improved control and improved concentricity within the rack housing.</p><ul class="detail-bullets"><li>Elimination of central tab, replaced by seoncary tubing to improve rigidity whil reducing welded components and weight.</li><li>2-pound overall weight reduction.</li><li>Reduced part count and manufacturing complexity, lowering assembly time</li><li>ANSYS Structural FEA validation at peak cornering loads and fatigue analysis to determine estimated lifetime.</li></ul><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">ANSYS</span><span class="ptag">Machining</span><span class="ptag">Baja SAE</span></div></div>
         </div></div></div>
       </div>
@@ -460,12 +463,12 @@
       <!-- ② DAQ -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/DAQ2.png" alt="DAQ" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/DAQ2.png" alt="DAQ" ></div>
           <div class="project-summary-body"><div class="project-type">Electronics · Data Systems</div><h3>Custom DAQ System</h3><p>Fully custom data acquisition logger reading CAN, SMBUS, and analog sensor data.</p><div class="project-tags"><span class="ptag">ESP32</span><span class="ptag">CAN Bus</span><span class="ptag">PCB Design</span><span class="ptag">C++</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/Braking.gif" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/DAQ3.jpg" alt="" class="detail-img-small"><img src="images/DAQ1.png" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/Braking.gif" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/DAQ3.jpg" alt="" ></div><div class="detail-img-small"><img src="images/DAQ1.png" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">Electronics · Embedded Systems · Data Acquisition</div><h4>Custom DAQ System</h4><p>A data acquisition system for the Baja SAE vehicle. Captures real-world loading data used to determine loading data for all of our subsystems and to validate FEA, closing the loop between simulation and physical testing.</p><ul class="detail-bullets"><li>Supports potentiometers, hall-effect sensors, thermocouples, pressure transducers and IMUs</li><li>ESP32-based wireless data streaming over WiFi to a remote logging laptop for easy data retrieval.</li><li>Custom PCB containment designed for IP65 rating.</li></ul><div class="project-tags"><span class="ptag">ESP32</span><span class="ptag">CAN Bus</span><span class="ptag">PCB Design</span><span class="ptag">C++</span><span class="ptag">FreeRTOS</span></div></div>
         </div></div></div>
       </div>
@@ -473,12 +476,12 @@
       <!-- ③ STRAIN -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/SG1.jpg" alt="Strain gauge" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/SG1.jpg" alt="Strain gauge" ></div>
           <div class="project-summary-body"><div class="project-type">Testing · Instrumentation</div><h3>Strain Gauge System</h3><p>Quarter-bridge strain gauges with Wheatstone bridge measuring driveshaft loading during competition. Results cross-validated by running high load senarios with keys designed to shear at measured peaks.</p><div class="project-tags"><span class="ptag">Strain Gauges</span><span class="ptag">ESP32</span><span class="ptag">Data Analysis</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/Jump.gif" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/SG2.jpg" alt="" class="detail-img-small"><img src="images/SG3.jpg" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/Jump.gif" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/SG2.jpg" alt="" ></div><div class="detail-img-small"><img src="images/SG3.jpg" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">Instrumentation · Electronics · Structural Testing</div><h4>Strain Gauge System</h4><p>Wireless strain measurement system to characterise driveshaft loading during actual Baja competition conditions. Results informed gearbox design and were cross-validated against destructive test data.</p><ul class="detail-bullets"><li>Quarter-bridge configuration with precision op-amp completing the Wheatstone bridge</li><li>ESP32 wireless transmission eliminates slip-ring complexity on rotating shafts</li><li>Measured nominal operating torque to determine gearbox design inputs</li></ul><div class="project-tags"><span class="ptag">Strain Gauges</span><span class="ptag">Wheatstone Bridge</span><span class="ptag">ESP32</span><span class="ptag">Data Analysis</span></div></div>
         </div></div></div>
       </div>
@@ -486,12 +489,12 @@
       <!-- ④ CLUTCH -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/Untitled Project (9).png" alt="Dog Clutch" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/Untitled Project (9).png" alt="Dog Clutch" ></div>
           <div class="project-summary-body"><div class="project-type">Baja SAE · Drivetrain Design</div><h3>Dog Clutch System</h3><p>Designing a clutch to disengage 4WD allowing our car to oversteer for improved maneuverability at competition.</p><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">Vehicle Design</span><span class="ptag">ANSYS</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/Clutch.png" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/shifter2.jpg" alt="" class="detail-img-small"><img src="images/fork.jpg" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/Clutch.png" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/shifter2.jpg" alt="" ></div><div class="detail-img-small"><img src="images/fork.jpg" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">Mechanical Design · Analysis · Prototyping</div><h4>Dog Clutch System</h4><p>Designed to improve performance during the maneuverability competition. Allows our vehicle to more easily oversteer to get around sharp corners.</p><ul class="detail-bullets"><li>3-tooth ramped design for ease of manufacturing and high probability of engagement</li><li>Simple and easy-to-replace design — default position keeps clutch engaged on wire failure</li><li>Modelled in SolidWorks, fully machinable in-house on a 3-axis mill and lathe</li></ul><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">Machining</span><span class="ptag">Drivetrain Design</span></div></div>
         </div></div></div>
       </div>
@@ -499,13 +502,19 @@
       <!-- ⑤ CVT CASE FLUENT THERMAL -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/340cfm-fullbody.png" alt="CVT Case" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/340cfm-fullbody.png" alt="CVT" ></div>
           <div class="project-summary-body"><div class="project-type">Baja SAE · CFD / Thermal Analysis</div><h3>CVT Case — Fluent Thermal Analysis</h3><p>Thermal analysis of the CVT primary and secondary sheaves using ANSYS Fluent, simulating a 120 CFM puller fan configuration to evaluate cooling effectiveness under competition loading.</p><div class="project-tags"><span class="ptag">ANSYS Fluent</span><span class="ptag">CFD</span><span class="ptag">Thermal</span><span class="ptag">Baja SAE</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
-      </div>
+        </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/airflow map - 340cfm.png" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/340cfm.png" alt="" class="detail-img-small"><img src="images/120cfm.png" alt="" class="detail-img-small"></div></div>
-          <div class="detail-text"><div class="detail-label">Mechanical Design · Analysis · Prototyping</div><h4>Dog Clutch System</h4><p>Designed to improve performance during the maneuverability competition. Allows our vehicle to more easily oversteer to get around sharp corners.</p><ul class="detail-bullets"><li>3-tooth ramped design for ease of manufacturing and high probability of engagement</li><li>Simple and easy-to-replace design — default position keeps clutch engaged on wire failure</li><li>Modelled in SolidWorks, fully machinable in-house on a 3-axis mill and lathe</li></ul><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">Machining</span><span class="ptag">Drivetrain Design</span></div></div>
+          <div class="detail-images">
+            <div class="detail-img-main" style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:1px;opacity:0.35;"><img src="images/airflow map - 340cfm.png" alt="CVT" ></div>
+            <div class="detail-img-row">
+              <div class="detail-img-small" style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:1px;opacity:0.35;"><img src="images/340cfm.png" alt="CVT" ></div>
+              <div class="detail-img-small" style="display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:9px;color:var(--text-dim);letter-spacing:1px;opacity:0.35;"><img src="images/120cfm.png" alt="CVT" ></div>
+            </div>
+          </div>
+          <div class="detail-text"><div class="detail-label">Baja SAE · ANSYS Fluent · Thermal CFD</div><h4>CVT Case — Fluent Thermal Analysis</h4><p>Conjugate heat transfer simulation of the CVT enclosure using ANSYS Fluent. The analysis characterises temperature distribution across the primary and secondary sheaves with a 120 CFM puller fan, identifying hot spots and validating the cooling strategy before physical testing.</p><ul class="detail-bullets"><li>Conjugate heat transfer model coupling fluid flow and solid conduction across sheave geometry</li><li>120 CFM puller fan modelled as a fan boundary condition with realistic pressure-flow curve</li><li>Steady-state and transient runs to capture thermal soak under sustained competition loading</li><li>Results used to validate CVT case duct geometry and confirm adequate belt operating temperatures</li></ul><div class="project-tags"><span class="ptag">ANSYS Fluent</span><span class="ptag">CFD</span><span class="ptag">Thermal</span><span class="ptag">Conjugate HT</span><span class="ptag">Baja SAE</span></div></div>
         </div></div></div>
       </div>
 
@@ -531,12 +540,12 @@
       <!-- ⑦ WAVE DRIVE -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/WVD1.gif" alt="Wave Strain Drive" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/WVD1.gif" alt="Wave Strain Drive" ></div>
           <div class="project-summary-body"><div class="project-type">3D Printing · Mechanical Design</div><h3>Wave Strain Drive</h3><p>Fully 3D-printable 20:1 harmonic drive. All components print without supports on a standard FDM machine with a universal motor adapter.</p><div class="project-tags"><span class="ptag">3D Printing</span><span class="ptag">SolidWorks</span><span class="ptag">Gear Design</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/WVD1.gif" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/WVD2.png" alt="" class="detail-img-small"><img src="images/WVD3.png" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/WVD1.gif" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/WVD2.png" alt="" ></div><div class="detail-img-small"><img src="images/WVD3.png" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">3D Printing · Gear Design · Robotics</div><h4>Wave Strain Drive</h4><p>A fully 3D-printable harmonic drive achieving a 20:1 reduction ratio. Explores how far FDM printing tolerances can be pushed to replicate precision-machined harmonic drive characteristics.</p><ul class="detail-bullets"><li>20:1 reduction via wave generator, flex spline, and circular spline interaction</li><li>All components printable on a standard FDM printer with no support structures</li><li>Universal motor adapter plate fits any motor within the torque envelope</li><li>Tooth profile optimised in SolidWorks for printed tolerance stack-up</li></ul><div class="project-tags"><span class="ptag">3D Printing</span><span class="ptag">SolidWorks</span><span class="ptag">Gear Design</span><span class="ptag">FDM</span></div></div>
         </div></div></div>
       </div>
@@ -544,12 +553,12 @@
       <!-- ⑧ RC CAR -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/RCCAR1.jpg" alt="RC Car" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/RCCAR1.jpg" alt="RC Car" ></div>
           <div class="project-summary-body"><div class="project-type">Custom Build · Electronics</div><h3>RC Car</h3><p>Fully custom suspension, drivetrain, and power electronics in a 3D-printed chassis. 12V motor, 3S removable cell pack, and multi-rail power regulation.</p><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">3D Printing</span><span class="ptag">Electronics</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/RACCAR7.jpg" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/RCCAR2.jpg" alt="" class="detail-img-small"><img src="images/RCCAR3.png" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/RACCAR7.jpg" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/RCCAR2.jpg" alt="" ></div><div class="detail-img-small"><img src="images/RCCAR3.png" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">Custom Build · Mechanical Design · Electronics</div><h4>RC Car</h4><p>A fully custom RC car designed for 3D printing. Every component was modelled in Fusion 360 and printed in-house, with goals of sharp handling and simple, easy-to-replace parts.</p><ul class="detail-bullets"><li>Custom suspension tuned for low body-roll and responsive steering</li><li>12V 800 RPM motor with 2:1 gear reduction delivering 1600 RPM to the wheels</li><li>3S battery pack with removable 21700 cells</li><li>On-board 12V / 5V / 3.3V buck-boost converter to power ESP32, servo, and drive motor</li></ul><div class="project-tags"><span class="ptag">Fusion 360</span><span class="ptag">3D Printing</span><span class="ptag">Electronics</span><span class="ptag">Vehicle Design</span></div></div>
         </div></div></div>
       </div>
@@ -557,12 +566,12 @@
       <!-- ⑨ GEARBOX -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/GBp1.jpg" alt="Gearbox" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/GBp1.jpg" alt="Gearbox" ></div>
           <div class="project-summary-body"><div class="project-type">ML-Assisted Design</div><h3>2-Speed Helical Gearbox</h3><p>Designing, analysing, and prototyping a 2-speed helical gearbox with an ML model optimising gear geometry for minimum mass and maximum longevity.</p><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">Machine Learning</span><span class="ptag">Python</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/GB3.jpg" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/R2.jpg" alt="" class="detail-img-small"><img src="images/GB4.jpg" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/GB3.jpg" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/R2.jpg" alt="" ></div><div class="detail-img-small"><img src="images/GB4.jpg" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">Mechanical Design · Machine Learning · Prototyping</div><h4>2-Speed Helical Gearbox</h4><p>A 2-speed helical gearbox where gear geometry is optimised by an ML model trained on pinion performance data. Combines classical gear design theory with a data-driven approach.</p><ul class="detail-bullets"><li>Helical geometry selected for reduced noise and higher load capacity over spur gears</li><li>Python ML model trained to predict tooth root bending stress and contact fatigue life</li><li>Automated loop iterates pressure angle, helix angle, and module for minimum mass</li><li>Full assembly modelled in SolidWorks with housing designed for FDM prototyping</li></ul><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">Machine Learning</span><span class="ptag">Python</span><span class="ptag">Gear Design</span></div></div>
         </div></div></div>
       </div>
@@ -570,12 +579,12 @@
       <!-- ⑩ 3D ART -->
       <div class="project-card" onclick="toggleProject(this)">
         <div class="project-summary">
-          <img src="images/IB1.png" alt="3D Art" class="project-summary-img">
+          <div class="project-summary-img-wrap"><img src="images/IB1.png" alt="3D Art" ></div>
           <div class="project-summary-body"><div class="project-type">3D Printing · Art &amp; Design</div><h3>3D Printing Art &amp; Designs</h3><p>A collection of 3D-designed and printed art pieces and functional objects — Pandora's Box, Infinity Blade, Painter's Palette, and more.</p><div class="project-tags"><span class="ptag">Pandora's Box</span><span class="ptag">Infinity Blade</span><span class="ptag">FDM</span></div></div>
           <div class="project-expand-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="5 9 11 15 17 9"/></svg></div>
         </div>
         <div class="project-detail"><div class="project-detail-inner"><div class="project-detail-content">
-          <div class="detail-images"><img src="images/PP1.png" alt="" class="detail-img-main"><div class="detail-img-row"><img src="images/PB1.png" alt="" class="detail-img-small"><img src="images/IB1.png" alt="" class="detail-img-small"></div></div>
+          <div class="detail-images"><div class="detail-img-main"><img src="images/PP1.png" alt="" ></div><div class="detail-img-row"><div class="detail-img-small"><img src="images/PB1.png" alt="" ></div><div class="detail-img-small"><img src="images/IB1.png" alt="" ></div></div></div>
           <div class="detail-text"><div class="detail-label">3D Printing · Art · Functional Design</div><h4>3D Printing Art &amp; Designs</h4><p>A growing collection of art pieces and functional tools designed from scratch and printed on FDM printers. Each piece explores what's achievable with desktop 3D printing as a creative medium.</p><ul class="detail-bullets"><li>Pandora's Box — mechanical puzzle box with hidden latch mechanism and engraved detail</li><li>Infinity Blade — multi-part prop with internal wire routing for LED illumination</li><li>Painter's Palette — functional palette with integrated brush holder, printed in PETG</li><li>All pieces designed in SolidWorks or Fusion 360, optimised for FDM printing</li></ul><div class="project-tags"><span class="ptag">SolidWorks</span><span class="ptag">Fusion 360</span><span class="ptag">FDM</span><span class="ptag">PETG</span></div></div>
         </div></div></div>
       </div>
