@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About · Alexander Parthimos</title>
+<meta name="description" content="Portfolio of Alexander Parthimos, mechanical engineering student at Concordia University: Baja SAE vehicle systems, data acquisition, FEA/CFD and personal builds.">
+<meta property="og:title" content="About · Alexander Parthimos">
+<meta property="og:description" content="Portfolio of Alexander Parthimos, mechanical engineering student at Concordia University: Baja SAE vehicle systems, data acquisition, FEA/CFD and personal builds.">
+<meta property="og:image" content="images/Bajamain.jpg">
+<meta name="theme-color" content="#12110e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=Playfair+Display:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="about">
+<a class="skip" href="#main">Skip to content</a>
+<div class="scroll-progress" id="scrollProgress"></div>
+<header class="nav" id="nav"></header>
+
+<main id="main">
+  <section class="page-head">
+    <div class="wrap">
+      <span class="kicker">About</span>
+      <h1 class="page-title">Engineer by training,<br><em>builder by habit.</em></h1>
+    </div>
+  </section>
+
+  <section class="section first">
+    <div class="wrap about-grid">
+      <div>
+        <div class="about-text" id="aboutText"></div>
+        <div class="chips" id="interests"></div>
+      </div>
+      <aside class="card edu reveal">
+        <h3>Education</h3>
+        <ul id="education"></ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Concordia SAE · Baja Racing</span>
+        <h2>More Baja subsystem work</h2>
+        <p class="section-sub">Smaller pieces of the car I've designed or built, beyond the main projects.</p>
+      </div>
+      <div class="mini-grid" id="bajaGrid"></div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Away from CAD</span>
+        <h2>Art &amp; Photography</h2>
+      </div>
+      <div class="filters" id="galleryFilters" role="tablist" aria-label="Filter gallery"></div>
+      <div class="masonry" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap contact-inner">
+      <h2>Let's build something.</h2>
+      <p class="lead">Open to co-op, internship and project opportunities. The fastest way to reach me is email.</p>
+      <div class="actions" id="contactActions"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer" id="footer"></footer>
+<dialog class="lightbox" id="lightbox" aria-label="Image viewer">
+  <button class="modal-close" data-close aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous image">&#8249;</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-nav lb-next" id="lbNext" aria-label="Next image">&#8250;</button>
+</dialog>
+<script src="data/content.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
