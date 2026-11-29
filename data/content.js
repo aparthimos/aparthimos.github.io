@@ -77,9 +77,8 @@ window.SITE = {
       tag: "Industry"
     },
     {
-      title: "Design Engineer, Finition MPC",
-      image: "images/grind1.jpg",
-      text: "Designing production jigs for runs of thousands of parts and custom modifications that extend CNC saw and mill capabilities.",
+      title: "Design Engineer, t0.technology",
+      text: "Design engineering and cryostat work on precision microwave control and readout electronics for superconducting sensors, qubits and radio astronomy.",
       tag: "Industry"
     }
   ],
@@ -280,10 +279,16 @@ window.SITE = {
      start / end: "YYYY-MM". Leave end empty ("") for Present. */
   experience: [
     {
+      role: "Design Engineer / Cryostat Technician",
+      org: "t0.technology",
+      start: "2026-06", end: "",
+      text: "Design engineering and cryostat work at a company building precision microwave control and readout systems for superconducting sensors, qubits and radio astronomy instruments."
+    },
+    {
       role: "Design Engineer",
       org: "Finition MPC",
-      start: "2026-02", end: "",
-      text: "Designing jigs for large-scale manufacturing of thousands of parts, and modifications to CNC saws and mills so they can machine parts beyond their usual capabilities."
+      start: "2026-02", end: "2026-05",
+      text: "Designed jigs for large-scale manufacturing of thousands of parts, and modifications to CNC saws and mills so they could machine parts beyond their usual capabilities."
     },
     {
       role: "Baja Technical Director",
