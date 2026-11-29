@@ -26,14 +26,8 @@ window.SITE = {
     linkedin: "https://linkedin.com/in/alexanderparthimos",
     instagram: "", // add your Instagram URL here to show the link
     resume: "",    // e.g. "files/Alexander_Parthimos_Resume.pdf" to show a Résumé button
-    heroImages: [
-      "images/RACCAR7.jpg",
-      "images/Steering1.png",
-      "images/DAQ2.png",
-      "images/Bajamain.jpg",
-      "images/IMG_0983.JPG",
-      "images/Untitled Project (9).png"
-    ]
+    // Full-screen photo behind your name on the home page
+    heroImage: "images/baja5.jpg"
   },
 
   /* ---------- Numbers shown under the hero ---------- */
@@ -44,19 +38,25 @@ window.SITE = {
     { value: "3", label: "SAE teams supported" }
   ],
 
-  /* ---------- Key accomplishments (front and center) ----------
+  /* ---------- Key accomplishments: the home page scroll story ----------
+     Each entry is one "chapter". As you scroll, the picture on the left
+     swaps to that chapter's image.
      metric:  the big number or short phrase
+     image:   optional; without one the chapter shows the metric large instead
      project: optional id from the projects list below; adds a "See project" link */
   highlights: [
     {
       metric: "2×",
       title: "Doubled Concordia SAE",
+      image: "images/SAElogo.jpg",
+      fit: "contain", // shows the whole image (good for logos)
       text: "As President, incorporated the chapter as an independent non-profit, doubled membership and grew funding for the Formula, Baja and Aerodesign teams.",
       tag: "Leadership"
     },
     {
       metric: "−2 lb",
       title: "Steering system redesign",
+      image: "images/ST6.jpg",
       text: "Ground-up redesign that removed weld-induced warping, cut part count and saved 2 lb, validated with ANSYS FEA and fatigue analysis.",
       tag: "Baja SAE",
       project: "steering"
@@ -64,6 +64,7 @@ window.SITE = {
     {
       metric: "16 ch",
       title: "Custom data acquisition",
+      image: "images/DAQ3.jpg",
       text: "Built the team's own logger and wireless strain-gauge system to measure real driveshaft loads at competition and feed them back into design.",
       tag: "Electronics",
       project: "daq"
@@ -71,6 +72,7 @@ window.SITE = {
     {
       metric: "Lead",
       title: "Baja Technical Director",
+      image: "images/Bajamain.jpg",
       text: "Reviewing every subsystem design, drawing and proposal, and integrating them into the team's next vehicle.",
       tag: "Baja SAE"
     },
@@ -83,6 +85,7 @@ window.SITE = {
     {
       metric: "Now",
       title: "Design Engineer, Finition MPC",
+      image: "images/grind1.jpg",
       text: "Designing production jigs for runs of thousands of parts and custom modifications that extend CNC saw and mill capabilities.",
       tag: "Industry"
     }
