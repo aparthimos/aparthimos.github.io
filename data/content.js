@@ -41,12 +41,10 @@ window.SITE = {
   /* ---------- Key accomplishments: the home page scroll story ----------
      Each entry is one "chapter". As you scroll, the picture on the left
      swaps to that chapter's image.
-     metric:  the big number or short phrase
-     image:   optional; without one the chapter shows the metric large instead
+     image:   optional; without one the chapter shows a plain panel
      project: optional id from the projects list below; adds a "See project" link */
   highlights: [
     {
-      metric: "2×",
       title: "Doubled Concordia SAE",
       image: "images/SAElogo.jpg",
       fit: "contain", // shows the whole image (good for logos)
@@ -54,7 +52,6 @@ window.SITE = {
       tag: "Leadership"
     },
     {
-      metric: "−2 lb",
       title: "Steering system redesign",
       image: "images/ST6.jpg",
       text: "Ground-up redesign that removed weld-induced warping, cut part count and saved 2 lb, validated with ANSYS FEA and fatigue analysis.",
@@ -62,7 +59,6 @@ window.SITE = {
       project: "steering"
     },
     {
-      metric: "16 ch",
       title: "Custom data acquisition",
       image: "images/DAQ3.jpg",
       text: "Built the team's own logger and wireless strain-gauge system to measure real driveshaft loads at competition and feed them back into design.",
@@ -70,23 +66,19 @@ window.SITE = {
       project: "daq"
     },
     {
-      metric: "Lead",
       title: "Baja Technical Director",
       image: "images/Bajamain.jpg",
       text: "Reviewing every subsystem design, drawing and proposal, and integrating them into the team's next vehicle.",
       tag: "Baja SAE"
     },
     {
-      metric: "P&WC",
       title: "Aerospace industry co-op",
       text: "NPI Buyer at Pratt & Whitney Canada, taking new parts from engineering through vendor sourcing and contracts.",
       tag: "Industry"
     },
     {
-      metric: "Now",
-      title: "Design Engineer, Finition MPC",
-      image: "images/grind1.jpg",
-      text: "Designing production jigs for runs of thousands of parts and custom modifications that extend CNC saw and mill capabilities.",
+      title: "Design Engineer, t0.technology",
+      text: "Design engineering and cryostat work on precision microwave control and readout electronics for superconducting sensors, qubits and radio astronomy.",
       tag: "Industry"
     }
   ],
@@ -287,10 +279,16 @@ window.SITE = {
      start / end: "YYYY-MM". Leave end empty ("") for Present. */
   experience: [
     {
+      role: "Design Engineer / Cryostat Technician",
+      org: "t0.technology",
+      start: "2026-06", end: "",
+      text: "Design engineering and cryostat work at a company building precision microwave control and readout systems for superconducting sensors, qubits and radio astronomy instruments."
+    },
+    {
       role: "Design Engineer",
       org: "Finition MPC",
-      start: "2026-02", end: "",
-      text: "Designing jigs for large-scale manufacturing of thousands of parts, and modifications to CNC saws and mills so they can machine parts beyond their usual capabilities."
+      start: "2026-02", end: "2026-05",
+      text: "Designed jigs for large-scale manufacturing of thousands of parts, and modifications to CNC saws and mills so they could machine parts beyond their usual capabilities."
     },
     {
       role: "Baja Technical Director",

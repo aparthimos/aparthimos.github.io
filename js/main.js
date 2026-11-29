@@ -76,13 +76,12 @@
     const H = S.highlights, n = H.length, pad = k => String(k).padStart(2, "0");
     $("#stageMedia").innerHTML = H.map((h, i) => `
       <div class="layer${i === 0 ? " on" : ""}${h.image ? "" : " type-only"}${h.fit === "contain" ? " contain-layer" : ""}">
-        ${h.image ? img(h.image, h.title, h.fit === "contain" ? "contain" : "", i < 2) : ""}
-        <div class="layer-metric">${esc(h.metric)}</div>
+        ${h.image ? img(h.image, h.title, h.fit === "contain" ? "contain" : "", i < 2) : `<span class="layer-label">${esc(h.tag || "")}</span>`}
       </div>`).join("");
     steps.innerHTML = H.map((h, i) => `
       <article class="step${i === 0 ? " on" : ""}" data-i="${i}">
         <div class="step-inner">
-          <div class="step-mobile-media">${h.image ? img(h.image, h.title, h.fit === "contain" ? "contain" : "") : `<div class="layer-metric">${esc(h.metric)}</div>`}</div>
+          <div class="step-mobile-media">${h.image ? img(h.image, h.title, h.fit === "contain" ? "contain" : "") : `<span class="layer-label">${esc(h.tag || "")}</span>`}</div>
           <span class="kicker">${pad(i + 1)} · ${esc(h.tag || "")}</span>
           <h2>${esc(h.title)}</h2>
           <p>${esc(h.text)}</p>
